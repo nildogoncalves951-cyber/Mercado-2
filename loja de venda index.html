@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153b35">
+  <meta name="description" content="Veja os produtos disponíveis e faça o seu pedido.">
+  <title>Mercado  | Loja online</title>
+
+  <style>
+    :root {
+      --ink: #172522;
+      --muted: #687570;
+      --brand: #153b35;
+      --accent: #d4f36a;
+      --paper: #f5f6f1;
+      --white: #fff;
+      --line: #e4e9e3;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: auto;
+    }
+
+    .top {
+      background: var(--brand);
+      color: white;
+    }
+
+    .nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 850;
+      letter-spacing: -.5px;
+    }
+
+    .logo span { color: var(--accent); }
+    .nav small { color: #d4dfd9; }
+
+    .cart-open {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 17px;
+      background: var(--accent);
+      color: #14221e;
+      font-weight: 800;
+      min-height: 46px;
+    }
+
+    .hero {
+      padding: 50px 0 44px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #56716a;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.02;
+      letter-spacing: -2px;
+      margin: 12px 0;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .hero-note {
+      background: #e8efdf;
+      border-radius: 24px;
+      padding: 24px;
+      color: #344e40;
+      font-weight: 650;
+    }
+
+    .catalog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin: 10px 0 20px;
+    }
+
+    .catalog-head h2 {
+      font-size: 28px;
+      margin: 0;
+    }
+
+    .search {
+      width: min(280px, 100%);
+      height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0 14px;
+      background: white;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      padding-bottom: 56px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      background: #edf0eb;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .tag {
+      font-size: 12px;
+      color: #59736a;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+    }
+
+    .card h3 {
+      font-size: 19px;
+      margin: 5px 0;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 14px;
+      min-height: 42px;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: 850;
+      margin-top: auto;
+      margin-bottom: 12px;
+    }
+
+    .add {
+      width: 100%;
+      min-height: 46px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--brand);
+      color: white;
+      font-weight: 750;
+    }
+
+    .add:hover { background: #24574d; }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px;
+      color: var(--muted);
+    }
+
+    .footer {
+      background: #e8ece6;
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .shade {
+      position: fixed;
+      inset: 0;
+      background: #101b18a8;
+      z-index: 5;
+      display: none;
+    }
+
+    .shade.show { display: block; }
+
+    .panel {
+      position: fixed;
+      z-index: 6;
+      right: 0;
+      top: 0;
+      height: 100%;
+      width: min(440px, 100%);
+      background: white;
+      padding: 22px;
+      display: none;
+      overflow: auto;
+      box-shadow: -10px 0 30px #0002;
+    }
+
+    .panel.show { display: block; }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel h2 { margin: 0; }
+
+    .close {
+      height: 44px;
+      width: 44px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: white;
+      font-size: 22px;
+    }
+
+    .cart-list { margin: 16px 0; }
+
+    .cart-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-row strong { display: block; }
+
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty button {
+      width: 36px;
+      height: 36px;
+      background: #eef2eb;
+      border: 0;
+      border-radius: 9px;
+      font-weight: 800;
+    }
+
+    .remove {
+      border: 0;
+      background: none;
+      color: #a33;
+      font-size: 13px;
+      padding: 6px 0;
+    }
+
+    .total {
+      border-top: 2px solid var(--ink);
+      padding: 15px 0;
+      font-weight: 850;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .form label {
+      display: block;
+      font-weight: 700;
+      margin: 12px 0 5px;
+    }
+
+    .form input, .form textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .form textarea {
+      resize: vertical;
+      min-height: 75px;
+    }
+
+    .checkout {
+      width: 100%;
+      min-height: 50px;
+      border: 0;
+      border-radius: 12px;
+      background: #1c9a5b;
+      color: white;
+      font-weight: 850;
+      margin-top: 12px;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 34px 0;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .card img { height: 190px; }
+
+      .card-body { padding: 13px; }
+
+      .desc { min-height: 60px; }
+
+      .catalog-head {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .search { width: 100%; }
+    }
+
+    @media (max-width: 440px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+      .card img { height: 155px; }
+      .card h3 { font-size: 16px; }
+      .desc { font-size: 13px; min-height: 54px; }
+      .hero-note { padding: 17px; }
+      .nav small { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <div>
+        <div class="logo">Mercado </span></div>
+        <small>Encontre o que procura</small>
+      </div>
+      <button class="cart-open" id="openCart">
+        🛒 Carrinho <span id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Loja online</div>
+        <h1>Escolha. Peça.<br>Receba.</h1>
+        <p>Explore os produtos disponíveis e envie o seu pedido diretamente para a loja.</p>
+      </div>
+      <div class="hero-note">
+        Produtos selecionados, atendimento simples e pedidos num só lugar.
+      </div>
+    </section>
+
+    <section>
+      <div class="catalog-head">
+        <div>
+          <div class="eyebrow">A nossa seleção</div>
+          <h2>Produtos</h2>
+        </div>
+        <input class="search" id="search" type="search"
+               placeholder="Pesquisar produto…" aria-label="Pesquisar produtos">
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Mercado </span>
+      <span>Tem dúvidas? Fale connosco ao enviar o pedido.</span>
+    </div>
+  </footer>
+
+  <div class="shade" id="shade"></div>
+
+  <aside class="panel" id="panel" aria-label="Carrinho de compras"
+         aria-modal="true" role="dialog">
+    <div class="panel-head">
+      <h2>O seu pedido</h2>
+      <button class="close" id="closeCart" aria-label="Fechar">×</button>
+    </div>
+
+    <p class="hint">Revise os produtos e deixe os seus dados para enviar o pedido.</p>
+    <div class="cart-list" id="cartList"></div>
+
+    <div class="total">
+      <span>Total estimado</span>
+      <span id="cartTotal">—</span>
+    </div>
+
+    <div class="form">
+      <label for="customerName">O seu nome</label>
+      <input id="customerName" autocomplete="name" placeholder="Nome completo">
+
+      <label for="customerContact">Telefone ou email</label>
+      <input id="customerContact" autocomplete="tel"
+             placeholder="Como podemos contactar?">
+
+      <label for="customerAddress">Morada / local de entrega</label>
+      <input id="customerAddress" autocomplete="street-address"
+             placeholder="Opcional">
+
+      <label for="customerNote">Observações</label>
+      <textarea id="customerNote"
+                placeholder="Tamanho, cor ou outras informações"></textarea>
+    </div>
+
+    <button class="checkout" id="sendOrder">Enviar pedido pelo WhatsApp</button>
+    <p class="hint">O pedido será enviado depois de abrir o WhatsApp e confirmar a mensagem.</p>
+  </aside>
+
+  <script>
+    // EDITE AQUI: nome da loja, WhatsApp, moeda e produtos.
+    const STORE = {
+      name: "Mercado ",
+      whatsapp: "", // Exemplo: "258841234567" — inclua o indicativo do país
+      currency: "MZN",
+      locale: "pt-MZ"
+    };
+
+    const PRODUCTS = [
+      {
+        id: "camisola-preta",
+        name: "Camisola preta",
+        category: "Vestuário",
+        description: "Camisola de manga comprida, cor preta.",
+        price: null,
+        image: "imagens/sweatshirt-preto.jpg"
+      },
+      {
+        id: "camisola-verde",
+        name: "Camisola verde",
+        category: "Vestuário",
+        description: "Camisola de manga comprida, cor verde.",
+        price: null,
+        image: "imagens/sweatshirt-verde.jpg"
+      },
+      {
+        id: "coluna",
+        name: "Coluna inteligente",
+        category: "Eletrónica",
+        description: "Coluna inteligente com iluminação superior.",
+        price: null,
+        image: "imagens/coluna-inteligente.jpg"
+      },
+      {
+        id: "serum",
+        name: "Sérum facial",
+        category: "Cuidados pessoais",
+        description: "Sérum em frasco conta-gotas de 30 ml.",
+        price: null,
+        image: "imagens/serum.jpg"
+      },
+      {
+        id: "mota",
+        name: "Motocicleta",
+        category: "Veículos",
+        description: "Motocicleta estilo clássico. Consulte disponibilidade.",
+        price: null,
+        image: "imagens/motocicleta.jpg"
+      },
+      {
+        id: "carro",
+        name: "Automóvel",
+        category: "Veículos",
+        description: "Automóvel sedan. Consulte disponibilidade.",
+        price: null,
+        image: "imagens/automovel.jpg"
+      }
+    ];
+
+    const cart = {};
+
+    function formatPrice(value) {
+      return new Intl.NumberFormat(STORE.locale, {
+        style: "currency",
+        currency: STORE.currency,
+        maximumFractionDigits: 2
+      }).format(value);
+    }
+
+    function escapeHTML(text) {
+      return String(text).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function renderProducts(query = "") {
+      const products = PRODUCTS.filter(product =>
+        (product.name + " " + product.category + " " + product.description)
+          .toLowerCase()
+          .includes(query.toLowerCase())
+      );
+
+      const grid = document.getElementById("productGrid");
+
+      if (!products.length) {
+        grid.innerHTML = '<p class="empty">Não encontrámos produtos com esse nome.</p>';
+        return;
+      }
+
+      grid.innerHTML = products.map(product => `
+        <article class="card">
+          <img src="${escapeHTML(product.image)}"
+               alt="${escapeHTML(product.name)}" loading="lazy">
+          <div class="card-body">
+            <span class="tag">${escapeHTML(product.category)}</span>
+            <h3>${escapeHTML(product.name)}</h3>
+            <p class="desc">${escapeHTML(product.description)}</p>
+            <div class="price">
+              ${product.price === null ? "Preço a definir" : formatPrice(product.price)}
+            </div>
+            <button class="add" data-add="${escapeHTML(product.id)}">
+              Adicionar ao pedido
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function cartEntries() {
+      return Object.entries(cart)
+        .filter(([, quantity]) => quantity > 0)
+        .map(([id, quantity]) => ({
+          product: PRODUCTS.find(product => product.id === id),
+          quantity
+        }))
+        .filter(item => item.product);
+    }
+
+    function renderCart() {
+      const entries = cartEntries();
+      const count = entries.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById("cartCount").textContent = count;
+
+      const list = document.getElementById("cartList");
+
+      if (!entries.length) {
+        list.innerHTML = '<p class="empty">O carrinho está vazio. Escolha um produto para começar.</p>';
+      } else {
+        list.innerHTML = entries.map(({ product, quantity }) => `
+          <div class="cart-row">
+            <div>
+              <strong>${escapeHTML(product.name)}</strong>
+              <span class="hint">
+                ${product.price === null ? "Preço a confirmar" : formatPrice(product.price)}
+              </span>
+              <br>
+              <button class="remove" data-remove="${escapeHTML(product.id)}">Remover</button>
+            </div>
+            <div class="qty">
+              <button data-minus="${escapeHTML(product.id)}" aria-label="Diminuir quantidade">−</button>
+              <b>${quantity}</b>
+              <button data-plus="${escapeHTML(product.id)}" aria-label="Aumentar quantidade">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const allHavePrice = entries.length &&
+        entries.every(item => item.product.price !== null);
+
+      const total = entries.reduce(
+        (sum, item) => sum + (item.product.price || 0) * item.quantity, 0
+      );
+
+      document.getElementById("cartTotal").textContent =
+        allHavePrice ? formatPrice(total) : "A confirmar";
+    }
+
+    function showCart(show) {
+      document.getElementById("panel").classList.toggle("show", show);
+      document.getElementById("shade").classList.toggle("show", show);
+      document.body.style.overflow = show ? "hidden" : "";
+    }
+
+    document.getElementById("productGrid").addEventListener("click", event => {
+      const id = event.target.dataset.add;
+      if (!id) return;
+
+      cart[id] = (cart[id] || 0) + 1;
+      renderCart();
+      showCart(true);
+    });
+
+    document.getElementById("cartList").addEventListener("click", event => {
+      const id = event.target.dataset.plus ||
+                 event.target.dataset.minus ||
+                 event.target.dataset.remove;
+
+      if (!id) return;
+
+      if (event.target.dataset.plus) {
+        cart[id] = (cart[id] || 0) + 1;
+      } else if (event.target.dataset.minus) {
+        cart[id] = Math.max(0, (cart[id] || 0) - 1);
+      } else {
+        delete cart[id];
+      }
+
+      renderCart();
+    });
+
+    document.getElementById("openCart").addEventListener("click", () => showCart(true));
+    document.getElementById("closeCart").addEventListener("click", () => showCart(false));
+    document.getElementById("shade").addEventListener("click", () => showCart(false));
+
+    document.getElementById("search").addEventListener("input", event => {
+      renderProducts(event.target.value);
+    });
+
+    document.getElementById("sendOrder").addEventListener("click", () => {
+      const entries = cartEntries();
+
+      if (!entries.length) {
+        alert("Adicione pelo menos um produto ao pedido.");
+        return;
+      }
+
+      if (!STORE.whatsapp) {
+        alert("Edite o código e coloque o número da loja em STORE.whatsapp.");
+        return;
+      }
+
+      const name = document.getElementById("customerName").value.trim();
+      const contact = document.getElementById("customerContact").value.trim();
+
+      if (!name || !contact) {
+        alert("Preencha o seu nome e telefone ou email.");
+        return;
+      }
+
+      const productsText = entries.map(({ product, quantity }) =>
+        `• \({quantity} x \){product.name}` +
+        (product.price === null
+          ? " (preço a confirmar)"
+          : ` — ${formatPrice(product.price * quantity)}`)
+      );
+
+      const hasAllPrices = entries.every(item => item.product.price !== null);
+      const total = hasAllPrices
+        ? formatPrice(entries.reduce(
+            (sum, item) => sum + item.product.price * item.quantity, 0
+          ))
+        : "A confirmar";
+
+      const message = [
+        `Olá! Quero fazer este pedido na ${STORE.name}:`,
+        "",
+        ...productsText,
+        "",
+        `Total estimado: ${total}`,
+        "",
+        `Nome: ${name}`,
+        `Contacto: ${contact}`,
+        `Entrega: ${document.getElementById("customerAddress").value.trim() || "A combinar"}`,
+        `Observações: ${document.getElementById("customerNote").value.trim() || "Nenhuma"}`
+      ].join("\n");
+
+      const phone = STORE.whatsapp.replace(/\D/g, "");
+      window.open(
+        `https://wa.me/\({phone}?text=\){encodeURIComponent(message)}`,
+        "_blank",
+        "noopener"
+      );
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.title = STORE.name + " | Loja online";
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
